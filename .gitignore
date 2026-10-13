@@ -1,0 +1,7 @@
+__pycache__/
+sparse_first_camera/
+*.glb
+*.jpg
+*.json
+*.zip
+*.txt

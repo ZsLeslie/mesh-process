@@ -39,6 +39,8 @@ def fill_padding(a):
     dl=cols-left; dr=right-cols
     nearest=np.where(dl<=dr,left,right)
     dist=np.minimum(dl,dr).astype(np.int32)
+    # A row without a donor must start beyond any valid Manhattan distance.
+    dist[mask.all(axis=1)] = h + w
     source=np.clip(nearest,0,w-1).astype(np.int32)
     source+=np.arange(h,dtype=np.int32)[:,None]*w
     del left,right,nearest,dl,dr
